@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CodeSleuth</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    .codesleuth-root { font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; margin: 0; padding: 0 1rem 3rem; background:#111; color:#eee; }
+    .codesleuth-root h1 { font-size: 1.4rem; }
+    .codesleuth-root a { color: #63c6ff; }
+    .codesleuth-root #drop-zone { border:2px dashed #555; padding:2.5rem 1rem; margin:1rem 0; text-align:center; cursor:pointer; border-radius:8px; background:#1b1b1b; }
+    .codesleuth-root #drop-zone.drag { border-color:#2daaff; background:#182430; }
+    .codesleuth-root #status { margin:.5rem 0 1rem; font-size: .85rem; line-height:1.4; white-space:pre-line; }
+    .codesleuth-root #filters { display:flex; flex-wrap:wrap; gap:.5rem; margin: .5rem 0 1rem; }
+    .codesleuth-root #filters input, .codesleuth-root #filters select { background:#222; color:#eee; border:1px solid #444; padding:.35rem .5rem; border-radius:4px; }
+    .codesleuth-root table { border-collapse:collapse; width:100%; font-size:.8rem; }
+    .codesleuth-root th, .codesleuth-root td { border:1px solid #333; padding:.4rem .5rem; text-align:left; vertical-align:top; }
+    .codesleuth-root th { background:#222; position:sticky; top:0; cursor:pointer; }
+    .codesleuth-root tbody tr:nth-child(even) { background:#181818; }
+    .codesleuth-root tbody tr:hover { background:#242424; }
+    .codesleuth-root .muted { opacity:.7; }
+    .codesleuth-root #legend { margin-top:.75rem; font-size:.7rem; opacity:.7; }
+    .codesleuth-root button { background:#2a2a2a; color:#eee; border:1px solid #444; padding:.45rem .8rem; border-radius:4px; cursor:pointer; font-size:.75rem; }
+    .codesleuth-root button:hover { background:#333; }
+    .codesleuth-root .inline { display:inline-flex; align-items:center; gap:.4rem; }
+    .codesleuth-root #progressBar { width:100%; background:#222; height:6px; border-radius:3px; overflow:hidden; margin-top:4px; }
+    .codesleuth-root #progressBar span { display:block; height:100%; width:0; background:#2daaff; transition: width .15s ease; }
+    .codesleuth-root .badge { background:#333; padding:0 .4rem; border-radius:3px; font-size:.65rem; }
+    .codesleuth-root #empty { margin:1rem 0; font-style:italic; }
+  </style>
+</head>
+<body class="codesleuth-root">
+  <header style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:1rem;">
+    <img src="./CodeSleuth.png" alt="CodeSleuth" style="height:48px;aspect-ratio:1/1;object-fit:contain;image-rendering:crisp-edges;filter:drop-shadow(0 0 4px #0006);" onerror="this.style.display='none'" />
+    <h1 style="margin:0;">CodeSleuth <span class="badge">heuristic beta</span></h1>
+  </header>
+  <div id="drop-zone">Drop ZIP here or Click to Browse</div>
+  <div id="status"></div>
+  <div id="progressBar" hidden><span></span></div>
+  <div id="controls" hidden>
+    <div id="filters">
+      <input type="text" id="filterName" placeholder="Filter name" />
+      <input type="text" id="filterFile" placeholder="Filter file path" />
+      <input type="number" id="minLoc" placeholder="Min LOC" min="0" style="width:6rem" />
+      <button id="exportJson">Export JSON</button>
+      <button id="exportCsv">Export CSV</button>
+      <button id="clearFilters" title="Reset filters">Reset</button>
+    </div>
+  </div>
+  <div id="tableWrap">
+    <table id="resultsTable" hidden>
+      <thead>
+        <tr>
+          <th data-sort="name">Name</th>
+          <th data-sort="filePath">File</th>
+          <th data-sort="line">Line</th>
+          <th data-sort="locSpan">LOC</th>
+          <th data-sort="type">Type</th>
+          <th data-sort="refs">Refs</th>
+          <th data-sort="reason">Reason</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div id="empty" hidden>No results yet. Drop a ZIP.</div>
+  </div>
+  <div id="legend">Heuristic only. Dynamic calls, reflection, partial classes & generated code may create false positives. Verify before deletion.</div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
